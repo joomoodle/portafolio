@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, X, Check } from '@phosphor-icons/react'
 import { SectionHeader } from '../ui/SectionHeader'
@@ -199,7 +200,12 @@ export function Projects() {
         </p>
       </div>
 
-      <AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}</AnimatePresence>
+      {/* Portal to <body>: <main> is its own stacking context (above the collage), so a modal inside it would sit under the nav */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>{selected && <ProjectModal project={selected} onClose={() => setSelected(null)} />}</AnimatePresence>,
+          document.body,
+        )}
     </section>
   )
 }
