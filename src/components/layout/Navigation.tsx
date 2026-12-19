@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { Moon, Sun } from '@phosphor-icons/react'
 import { EASE } from '../../lib/ease'
+import { useTheme } from '../../lib/theme'
 
 const navLinks = [
   { label: 'Soluciones', id: 'services' },
@@ -17,6 +19,7 @@ function scrollTo(id: string) {
 export function Navigation() {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
+  const { theme, toggle } = useTheme()
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -76,6 +79,23 @@ export function Navigation() {
               </li>
             ))}
           </ul>
+
+          <button
+            onClick={toggle}
+            aria-label={theme === 'light' ? 'Cambiar a tema oscuro' : 'Cambiar a tema claro'}
+            title={theme === 'light' ? 'Tema oscuro' : 'Tema claro'}
+            className="flex h-8 w-8 items-center justify-center rounded-full text-neutral-400 transition-colors duration-700 ease-fluid hover:bg-white/10 hover:text-white"
+          >
+            <motion.span
+              key={theme}
+              initial={{ rotate: -90, scale: 0.6 }}
+              animate={{ rotate: 0, scale: 1 }}
+              transition={{ duration: 0.5, ease: EASE }}
+              className="flex"
+            >
+              {theme === 'light' ? <Moon size={16} weight="bold" /> : <Sun size={16} weight="bold" />}
+            </motion.span>
+          </button>
 
           <button
             onClick={() => go('contact')}

@@ -3,10 +3,11 @@ import { ArrowDown, WhatsappLogo } from '@phosphor-icons/react'
 import { contact } from '../../data/contact'
 import { useInViewCountUp } from '../../hooks/useCountUp'
 import { EASE } from '../../lib/ease'
+import { projects } from '../../data/projects'
 
 const stats = [
   { value: 10, suffix: '+', label: 'años construyendo software' },
-  { value: 5, suffix: '', label: 'plataformas destacadas' },
+  { value: projects.length, suffix: '', label: 'proyectos en producción y propios' },
   { value: 24, suffix: 'h', label: 'para responderte' },
 ]
 

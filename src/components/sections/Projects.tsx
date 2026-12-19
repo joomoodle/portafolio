@@ -7,10 +7,16 @@ import type { Project } from '../../data/projects'
 import { EASE } from '../../lib/ease'
 import { Reveal } from '../../lib/motion'
 
-const categories = ['Todos', 'Fintech', 'Arquitectura', 'Mobile', 'Automatización'] as const
+const categories = ['Todos', 'Fintech', 'Arquitectura', 'Mobile', 'Automatización', 'Emprendimiento'] as const
 
 function Chip({ children }: { children: string }) {
   return <span className="rounded-full border border-line px-2 py-1 font-mono text-xs text-neutral-400">{children}</span>
+}
+
+function RelationBadge({ children }: { children: string }) {
+  return (
+    <span className="rounded-full border border-emerald-400/40 px-2 py-0.5 text-[10px] tracking-wider normal-case">{children}</span>
+  )
 }
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
@@ -21,9 +27,12 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
     >
       <div className="flex flex-1 flex-col rounded-2xl bg-ink/60 p-6">
         <div className="mb-6 flex items-center justify-between">
-          <span className="font-mono text-xs uppercase tracking-widest text-emerald-400">
-            {project.category}
-            {project.client && <span className="text-neutral-500"> · {project.client}</span>}
+          <span className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400">
+            <span>
+              {project.category}
+              {project.client && <span className="text-neutral-500"> · {project.client}</span>}
+            </span>
+            {project.relation && <RelationBadge>{project.relation}</RelationBadge>}
           </span>
           <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line text-neutral-400 transition-all duration-700 ease-fluid group-hover:rotate-45 group-hover:border-white group-hover:text-white">
             <ArrowUpRight size={14} />
@@ -82,9 +91,12 @@ function ProjectModal({ project, onClose }: { project: Project; onClose: () => v
       >
         <div className="sticky top-0 flex items-start justify-between gap-4 border-b border-line bg-surface p-6">
           <div>
-            <p className="mb-2 font-mono text-xs uppercase tracking-widest text-emerald-400">
-              {project.category}
-              {project.client && <span className="text-neutral-500"> · {project.client}</span>}
+            <p className="mb-2 flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400">
+              <span>
+                {project.category}
+                {project.client && <span className="text-neutral-500"> · {project.client}</span>}
+              </span>
+              {project.relation && <RelationBadge>{project.relation}</RelationBadge>}
             </p>
             <h2 id="project-title" className="text-2xl font-semibold tracking-tight text-white">
               {project.title}
@@ -154,7 +166,7 @@ export function Projects() {
         <SectionHeader
           label="Proyectos"
           title="Plataformas que hoy operan en producción"
-          description="Fintech, onboarding digital, microservicios y mobile. Abre cada proyecto para ver qué construí y con qué."
+          description="Fintech, onboarding digital, microservicios, mobile y productos propios. Abre cada proyecto para ver qué construí y con qué."
         />
 
         <div className="mt-12 mb-8 flex flex-wrap gap-2" role="tablist" aria-label="Filtrar proyectos">
@@ -182,7 +194,7 @@ export function Projects() {
         </div>
 
         <p className="mt-12 max-w-[680px] text-xs text-neutral-600">
-          Los proyectos son propiedad de las empresas para las que fueron desarrollados. Se muestran solo como
+          Los proyectos de clientes son propiedad de las empresas para las que fueron desarrollados. Se muestran solo como
           referencia de experiencia técnica, sin información confidencial.
         </p>
       </div>

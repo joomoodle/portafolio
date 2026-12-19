@@ -1,9 +1,11 @@
-export type ProjectCategory = 'Fintech' | 'Mobile' | 'Arquitectura' | 'Automatización'
+export type ProjectCategory = 'Fintech' | 'Mobile' | 'Arquitectura' | 'Automatización' | 'Emprendimiento'
 
 export interface Project {
   id: string
   title: string
   client?: string
+  /** How the project came to be when it is not client work: own venture, collaboration… */
+  relation?: string
   category: ProjectCategory
   summary: string
   highlights: string[]
@@ -45,6 +47,36 @@ export const projects: Project[] = [
       { title: 'Infraestructura', items: ['AWS', 'Google Cloud', 'Docker', 'GitLab CI/CD', 'Nginx'] },
     ],
     stack: ['ASP.NET Core', 'React Native', 'React', 'Veridas', 'WeTrust', 'Docker', 'AWS', 'Google Cloud'],
+    featured: true,
+  },
+  {
+    id: 'contratos-wetrust',
+    title: 'Gestor de contratos con firma WeTrust',
+    client: 'MiDinerito',
+    category: 'Fintech',
+    summary:
+      'Herramienta para que el propio cliente arme sus contratos: elige el convenio, coloca sus datos donde los quiere sobre el PDF y la plantilla queda lista para enviarse a firma con WeTrust, sin pedirle cambios a desarrollo.',
+    highlights: [
+      'Editor visual: campos que se arrastran y acomodan sobre el PDF',
+      'Catálogo de datos por convenio: solicitante, oferta, cuenta y valores calculados',
+      'Recuadros de firma con el formato que exige WeTrust',
+      'Ensamble de varios documentos en un solo contrato',
+    ],
+    responsibilities: [
+      'Diseño de la herramienta y del contrato de API con el backend',
+      'Render de PDFs en el navegador con pdf.js y posicionamiento por coordenadas',
+      'Campos arrastrables con conversión entre coordenadas de pantalla y de página',
+      'Plantillas por convenio con campos de solicitante, oferta, cuenta, aceptación y calculados (CAT, interés, montos)',
+      'Layout de firmas WeTrust: firmantes, página, posición y tamaño de cada recuadro',
+      'División y ensamble de documentos con offsets de página calculados en el cliente',
+      'Sesión con expiración y reautenticación sin perder el trabajo abierto',
+    ],
+    components: [
+      { title: 'Editor', items: ['React', 'pdf.js', 'Drag & drop', 'Coordenadas por página'] },
+      { title: 'Plantillas', items: ['Convenios', 'Catálogo de campos', 'Campos calculados'] },
+      { title: 'Firma', items: ['WeTrust', 'Firmantes', 'Recuadros de firma', 'Documentos ensamblados'] },
+    ],
+    stack: ['React', 'Vite', 'pdf.js', 'react-draggable', 'Axios', 'WeTrust', 'APIs REST'],
     featured: true,
   },
   {
@@ -91,6 +123,61 @@ export const projects: Project[] = [
     ],
     stack: ['.NET Core', 'C#', 'Entity Framework Core', 'SQL Server', 'Docker', 'Ocelot', 'Cloud Run', 'GitLab CI/CD'],
     featured: true,
+  },
+  {
+    id: 'puertamar',
+    title: 'Pedidos y wallet para un resort',
+    client: 'Puertamar',
+    relation: 'Colaboración',
+    category: 'Mobile',
+    summary:
+      'Plataforma con la que los residentes de un resort piden comida desde su teléfono, la cocina recibe los pedidos en vivo y la administración controla cuentas, personal y saldos.',
+    highlights: [
+      'App para iOS y Android con menú, pedidos, familia e invitados',
+      'Consola de cocina en tablets con pedidos en tiempo real',
+      'Panel administrativo para cuentas, personal, runners y saldos',
+      'Despliegue automático del panel y la consola al publicar',
+    ],
+    responsibilities: [
+      'Desarrollo de la app en React Native: menú, búsqueda, favoritos, perfil y sub-usuarios',
+      'Consola de cocina con login por PIN, tablero de pedidos y aviso sonoro de pedidos nuevos',
+      'Panel en React para usuarios, administradores, personal y verificación de identidad',
+      'Integración de las tres apps con el API del proyecto',
+      'Builds para App Store y Google Play y compatibilidad con versiones nuevas de iOS',
+      'Manejo de la hora del resort independiente del dispositivo',
+    ],
+    components: [
+      { title: 'App de residentes', items: ['React Native', 'iOS', 'Android', 'Wallet'] },
+      { title: 'Consola de cocina', items: ['React', 'Tablets', 'Pedidos en vivo'] },
+      { title: 'Panel', items: ['React', 'Cuentas', 'Personal', 'Saldos'] },
+    ],
+    stack: ['React Native', 'React', 'TypeScript', 'Vite', 'Swift', 'Kotlin', 'GitHub Actions'],
+    featured: false,
+  },
+  {
+    id: 'escuadra',
+    title: 'Escuadra: punto de venta para ferreterías',
+    relation: 'Emprendimiento propio · experimento',
+    category: 'Emprendimiento',
+    summary:
+      'Producto propio para ferreterías y materiales de construcción: inventario, punto de venta, caja, crédito y gastos. Se instala en una sola PC, sin nube ni costo mensual, y los celulares del almacén entran por WiFi.',
+    highlights: [
+      'Venta fraccionada: medio kilo de clavo, un metro de tubo',
+      'Compra en una presentación y venta en otra',
+      'Venta, inventario y caja en una sola transacción',
+      'Tickets de 80 mm y reportes exportables a Excel',
+    ],
+    responsibilities: [
+      'Producto completo, de la especificación funcional al instalador',
+      'Backend en Node.js y Express con SQLite: un solo archivo que se respalda como un Excel',
+      'Cliente web en React para mostrador, celulares y tabletas en la red local',
+      'Catálogos de miles de claves y lector de código de barras',
+      'Entregas pendientes, salidas de mercancía, devoluciones parciales y venta fuera de catálogo',
+      'Corte de caja, crédito a clientes y control de gastos',
+      'Respaldos en línea, verificación de integridad e instaladores para Windows, macOS y Linux',
+    ],
+    stack: ['Node.js', 'Express', 'SQLite', 'React', 'React Router', 'Zod', 'ExcelJS'],
+    featured: false,
   },
   {
     id: 'apps-mobile',

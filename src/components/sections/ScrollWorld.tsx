@@ -81,7 +81,7 @@ const scenes: Scene[] = [
         </div>
         <svg width="100%" height="32" viewBox="0 0 400 32" preserveAspectRatio="none" aria-hidden="true" className="max-w-96">
           {[50, 150, 250, 350].map((x) => (
-            <path key={x} d={`M200 0 C200 16, ${x} 16, ${x} 32`} stroke="#313131" fill="none" />
+            <path key={x} d={`M200 0 C200 16, ${x} 16, ${x} 32`} stroke="var(--color-line-strong)" fill="none" />
           ))}
         </svg>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -223,7 +223,7 @@ function Floor({ progress }: { progress: MotionValue<number> }) {
     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 overflow-hidden [perspective:600px]" aria-hidden="true">
       <motion.div
         style={{ backgroundPositionY: y }}
-        className="absolute -inset-x-1/2 -top-1/2 bottom-0 origin-bottom opacity-40 [transform:rotateX(70deg)] [background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M64 0H0V64' fill='none' stroke='%23272727'/%3E%3C/svg%3E&quot;)]"
+        className="absolute -inset-x-1/2 -top-1/2 bottom-0 origin-bottom opacity-40 [transform:rotateX(70deg)] [background-image:linear-gradient(var(--color-line)_1px,transparent_1px),linear-gradient(90deg,var(--color-line)_1px,transparent_1px)] [background-size:64px_64px]"
       />
     </div>
   )
