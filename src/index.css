@@ -43,12 +43,15 @@ html[data-theme='light'] {
 
   --hero-from: #0A0A0A;
   --hero-to: #6B6B6B;
+  /* Light tiles on a light page need more opacity to read the same */
+  --collage-opacity: 0.75;
 }
 
 html {
   color-scheme: dark;
   --hero-from: #FFFFFF;
   --hero-to: #9B9B9B;
+  --collage-opacity: 0.5;
 }
 
 @layer base {

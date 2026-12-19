@@ -159,18 +159,19 @@ export function CollageBackground() {
   const { scrollYProgress } = useScroll()
   const smooth = useSpring(scrollYProgress, { stiffness: 80, damping: 30, mass: 0.4 })
   const progress = reduceMotion ? scrollYProgress : smooth
-  const distance = reduceMotion ? 0 : 45
+  const distance = reduceMotion ? 0 : 60
 
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
       style={{
-        maskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, transparent 20%, black 85%)',
-        WebkitMaskImage: 'radial-gradient(ellipse 75% 65% at 50% 45%, transparent 20%, black 85%)',
+        // Dim the center so text stays readable, without erasing it
+        maskImage: 'radial-gradient(ellipse 70% 60% at 50% 45%, rgba(0,0,0,0.3) 0%, black 80%)',
+        WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 45%, rgba(0,0,0,0.3) 0%, black 80%)',
       }}
     >
-      <div className="absolute -inset-x-[15%] -top-[20%] grid h-[140%] -rotate-6 grid-cols-2 gap-4 opacity-[0.22] sm:grid-cols-3 lg:grid-cols-5">
+      <div className="absolute -inset-x-[15%] -top-[20%] grid h-[140%] -rotate-6 grid-cols-2 gap-4 opacity-[var(--collage-opacity)] sm:grid-cols-3 lg:grid-cols-5">
         {COLUMNS.map((tiles, i) => (
           <Column
             key={i}
