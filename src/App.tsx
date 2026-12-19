@@ -1,6 +1,7 @@
 import { Navigation } from './components/layout/Navigation'
 import { Footer } from './components/layout/Footer'
 import { ScrollProgress } from './components/ui/ScrollProgress'
+import { CollageBackground } from './components/ui/CollageBackground'
 import { Hero } from './components/sections/Hero'
 import { ScrollWorld } from './components/sections/ScrollWorld'
 import { TaglineReveal } from './components/sections/TaglineReveal'
@@ -22,8 +23,9 @@ function App() {
         Saltar al contenido
       </a>
       <ScrollProgress />
+      <CollageBackground />
       <Navigation />
-      <main id="main">
+      <main id="main" className="relative z-10">
         <Hero />
         <Services />
         <ScrollWorld />
